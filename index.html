@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Baby 🌸</title>
+<style>
+/* Body & Background */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(to bottom, #ffd6e8, #fff0f5);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+/* Envelope */
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #ffb6d5;
+    cursor: pointer;
+    border-radius: 10px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    z-index: 10;
+    perspective: 1000px;
+}
+
+.flap {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-bottom: 100px solid #ff8fc4;
+    top: -100px;
+    transform-origin: bottom;
+    transition: transform 1s ease;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+/* Card */
+.card {
+    position: absolute;
+    width: 90%;
+    max-width: 700px;
+    max-height: 85vh;
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    overflow-y: auto;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 1s ease;
+    backdrop-filter: blur(10px);
+    z-index: 1;
+}
+
+/* Sparkles */
+.sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #fff;
+    pointer-events: none;
+    opacity: 0.8;
+    animation: sparkle 2s infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { transform: translateY(0) scale(0.5); opacity:0.6;}
+    50% { transform: translateY(-10px) scale(1); opacity:1;}
+}
+
+/* Show card */
+.show-card {
+    opacity: 1;
+    transform: scale(1);
+    transition: all 1s ease;
+}
+
+/* Text */
+h1 {
+    color: #d63384;
+    margin-bottom: 15px;
+}
+
+.line {
+    display: block;
+    opacity: 0;
+    font-size: 1rem;
+    line-height: 1.7;
+    white-space: pre-line;
+    color: #5a2a4d;
+    margin-bottom: 5px;
+}
+
+/* Cats */
+.cats {
+    font-size: 2rem;
+    margin-top: 15px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Petals */
+.petal {
+    position: absolute;
+    top: -10px;
+    color: #ff69b4;
+    animation: fall linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg);}
+}
+
+/* Mobile scroll tweak */
+@media (max-width: 480px) {
+    .card { padding: 20px; }
+    h1 { font-size: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Envelope -->
+<div class="envelope" id="envelope">
+    <div class="flap"></div>
+</div>
+
+<!-- Card -->
+<div class="card" id="card">
+    <h1>For My Baby, Ayumi🌸</h1>
+    <div id="poem">
+        <!-- lines will appear here dynamically -->
+    </div>
+    <div class="cats">🐱💕🐱</div>
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+    <source src="romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Poem lines
+const lines = [
+"When cherry blossoms start to bloom,",
+"Soft petals painting sky with plume,",
+"I think of you in every hue,",
+"In shades of pink and morning dew.",
+"",
+"The branches tremble, light and fair,",
+"Like all the words I long to share.",
+"Each drifting petal seems to say,",
+"“Your time is coming — not today.”",
+"",
+"I watch them fall in fragile streams,",
+"Like scattered pieces of my dreams.",
+"They brush the earth, then slip from sight,",
+"Like thoughts of you each sleepless night.",
+"",
+"Yet blossoms trust the patient sun,",
+"They know their perfect hour will come.",
+"So I will wait through winter’s seam,",
+"Through distance stretched like silent dream.",
+"",
+"And when at last we stand as one",
+"Beneath that soft and silver sun,",
+"The petals falling all around",
+"Will bless the love we finally found.",
+"",
+"No more waiting worlds apart —",
+"Just petals drifting, heart to heart."
+];
+
+// Envelope click event
+const envelope = document.getElementById("envelope");
+const card = document.getElementById("card");
+const music = document.getElementById("music");
+const poemContainer = document.getElementById("poem");
+
+envelope.addEventListener("click", () => {
+    envelope.classList.add("open");
+    setTimeout(() => { envelope.style.display = "none"; }, 800);
+    card.classList.add("show-card");
+    card.scrollTop = 0;
+    music.play();
+    typePoem();
+});
+
+// Type poem line by line
+function typePoem() {
+    let index = 0;
+    function showLine() {
+        if(index >= lines.length) return;
+        const lineEl = document.createElement("span");
+        lineEl.className = "line";
+        lineEl.textContent = lines[index];
+        poemContainer.appendChild(lineEl);
+        setTimeout(() => { lineEl.style.opacity = 1; }, 100);
+        index++;
+        setTimeout(showLine, 600); // delay between lines
+    }
+    showLine();
+}
+
+// Cherry Blossom petals
+function createPetal() {
+    const petal = document.createElement("div");
+    petal.classList.add("petal");
+    petal.innerHTML = "🌸";
+    petal.style.left = Math.random() * window.innerWidth + "px";
+    petal.style.fontSize = (15 + Math.random() * 15) + "px";
+    petal.style.animationDuration = (5 + Math.random() * 5) + "s";
+    petal.style.opacity = Math.random() * 0.8 + 0.2;
+    document.body.appendChild(petal);
+    setTimeout(() => { petal.remove(); }, 10000);
+}
+setInterval(createPetal, 300);
+
+// Sparkles
+function createSparkle() {
+    const sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
+    sparkle.style.left = Math.random() * window.innerWidth + "px";
+    sparkle.style.top = Math.random() * window.innerHeight + "px";
+    document.body.appendChild(sparkle);
+    setTimeout(() => { sparkle.remove(); }, 2000);
+}
+setInterval(createSparkle, 500);
+</script>
+
+</body>
+</html>
